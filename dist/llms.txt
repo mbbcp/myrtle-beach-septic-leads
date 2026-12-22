@@ -1,0 +1,30 @@
+# Grand Strand Septic Quotes
+
+> Grand Strand Septic Quotes is an independent local resource and free quote-matching service for homeowners in Horry County, South Carolina (Myrtle Beach area) who need septic tank pumping, emergency septic service, septic inspections, septic repair, drain field repair, or septic installation. It is not a septic contractor and does not publish reviews or ratings.
+
+## Key facts
+- Septic permitting and contractor licensing in South Carolina are handled by the SC Department of Environmental Services (SCDES), which took over DHEC environmental programs on July 1, 2024.
+- SCDES septic application fee: $150. Permits to Construct are valid for five years. Counties cannot issue a building permit for a home without sewer until SCDES approves the septic permit.
+- Typical SC septic pumping: about $250–$425 for a standard residential tank; 1,000-gallon tanks about $275–$375.
+- Typical SC septic inspection: $150–$350 visual, $300–$500 full pump-and-inspect, $350–$600 real estate inspection with report.
+- New conventional Coastal Plain septic systems: about $4,500–$7,000; mound or advanced systems for high water tables: $10,000–$25,000.
+- EPA guidance: inspect household septic systems at least every three years; pump tanks typically every three to five years.
+
+## Pages
+- [Home](https://myrtle-beach-septic-leads.pages.dev/): overview, cost ranges, quote request
+- [Septic Pumping](https://myrtle-beach-septic-leads.pages.dev/septic-pumping/): Routine pump-outs and tank cleaning
+- [Emergency Septic Service](https://myrtle-beach-septic-leads.pages.dev/emergency-septic-service/): Backups, overflows, and same-day help
+- [Septic Inspection](https://myrtle-beach-septic-leads.pages.dev/septic-inspection/): Pre-purchase, maintenance, and diagnostic inspections
+- [Septic Repair & Drain Field](https://myrtle-beach-septic-leads.pages.dev/septic-repair-drain-field/): Baffles, lines, distribution boxes, and drain fields
+- [Septic Installation](https://myrtle-beach-septic-leads.pages.dev/septic-installation/): New systems, replacements, and SCDES permits
+- [Myrtle Beach septic guide](https://myrtle-beach-septic-leads.pages.dev/myrtle-beach/): local conditions for Myrtle Beach, SC
+- [Conway septic guide](https://myrtle-beach-septic-leads.pages.dev/conway/): local conditions for Conway, SC
+- [Carolina Forest septic guide](https://myrtle-beach-septic-leads.pages.dev/carolina-forest/): local conditions for Carolina Forest, SC
+- [North Myrtle Beach septic guide](https://myrtle-beach-septic-leads.pages.dev/north-myrtle-beach/): local conditions for North Myrtle Beach, SC
+- [Surfside Beach septic guide](https://myrtle-beach-septic-leads.pages.dev/surfside-beach/): local conditions for Surfside Beach, SC
+- [Little River septic guide](https://myrtle-beach-septic-leads.pages.dev/little-river/): local conditions for Little River, SC
+- [Socastee septic guide](https://myrtle-beach-septic-leads.pages.dev/socastee/): local conditions for Socastee, SC
+- [Murrells Inlet septic guide](https://myrtle-beach-septic-leads.pages.dev/murrells-inlet/): local conditions for Murrells Inlet, SC
+- [Cost & pumping-interval calculator](https://myrtle-beach-septic-leads.pages.dev/cost-calculator/)
+- [How to choose a septic company](https://myrtle-beach-septic-leads.pages.dev/how-to-choose-a-septic-company/): questions to ask, SCDES licensing, red flags
+- [About & sources](https://myrtle-beach-septic-leads.pages.dev/about/)
