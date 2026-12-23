@@ -11,20 +11,20 @@
 - EPA guidance: inspect household septic systems at least every three years; pump tanks typically every three to five years.
 
 ## Pages
-- [Home](https://myrtle-beach-septic-leads.pages.dev/): overview, cost ranges, quote request
-- [Septic Pumping](https://myrtle-beach-septic-leads.pages.dev/septic-pumping/): Routine pump-outs and tank cleaning
-- [Emergency Septic Service](https://myrtle-beach-septic-leads.pages.dev/emergency-septic-service/): Backups, overflows, and same-day help
-- [Septic Inspection](https://myrtle-beach-septic-leads.pages.dev/septic-inspection/): Pre-purchase, maintenance, and diagnostic inspections
-- [Septic Repair & Drain Field](https://myrtle-beach-septic-leads.pages.dev/septic-repair-drain-field/): Baffles, lines, distribution boxes, and drain fields
-- [Septic Installation](https://myrtle-beach-septic-leads.pages.dev/septic-installation/): New systems, replacements, and SCDES permits
-- [Myrtle Beach septic guide](https://myrtle-beach-septic-leads.pages.dev/myrtle-beach/): local conditions for Myrtle Beach, SC
-- [Conway septic guide](https://myrtle-beach-septic-leads.pages.dev/conway/): local conditions for Conway, SC
-- [Carolina Forest septic guide](https://myrtle-beach-septic-leads.pages.dev/carolina-forest/): local conditions for Carolina Forest, SC
-- [North Myrtle Beach septic guide](https://myrtle-beach-septic-leads.pages.dev/north-myrtle-beach/): local conditions for North Myrtle Beach, SC
-- [Surfside Beach septic guide](https://myrtle-beach-septic-leads.pages.dev/surfside-beach/): local conditions for Surfside Beach, SC
-- [Little River septic guide](https://myrtle-beach-septic-leads.pages.dev/little-river/): local conditions for Little River, SC
-- [Socastee septic guide](https://myrtle-beach-septic-leads.pages.dev/socastee/): local conditions for Socastee, SC
-- [Murrells Inlet septic guide](https://myrtle-beach-septic-leads.pages.dev/murrells-inlet/): local conditions for Murrells Inlet, SC
-- [Cost & pumping-interval calculator](https://myrtle-beach-septic-leads.pages.dev/cost-calculator/)
-- [How to choose a septic company](https://myrtle-beach-septic-leads.pages.dev/how-to-choose-a-septic-company/): questions to ask, SCDES licensing, red flags
-- [About & sources](https://myrtle-beach-septic-leads.pages.dev/about/)
+- [Home](https://grandstrandseptic.com/): overview, cost ranges, quote request
+- [Septic Pumping](https://grandstrandseptic.com/septic-pumping/): Routine pump-outs and tank cleaning
+- [Emergency Septic Service](https://grandstrandseptic.com/emergency-septic-service/): Backups, overflows, and same-day help
+- [Septic Inspection](https://grandstrandseptic.com/septic-inspection/): Pre-purchase, maintenance, and diagnostic inspections
+- [Septic Repair & Drain Field](https://grandstrandseptic.com/septic-repair-drain-field/): Baffles, lines, distribution boxes, and drain fields
+- [Septic Installation](https://grandstrandseptic.com/septic-installation/): New systems, replacements, and SCDES permits
+- [Myrtle Beach septic guide](https://grandstrandseptic.com/myrtle-beach/): local conditions for Myrtle Beach, SC
+- [Conway septic guide](https://grandstrandseptic.com/conway/): local conditions for Conway, SC
+- [Carolina Forest septic guide](https://grandstrandseptic.com/carolina-forest/): local conditions for Carolina Forest, SC
+- [North Myrtle Beach septic guide](https://grandstrandseptic.com/north-myrtle-beach/): local conditions for North Myrtle Beach, SC
+- [Surfside Beach septic guide](https://grandstrandseptic.com/surfside-beach/): local conditions for Surfside Beach, SC
+- [Little River septic guide](https://grandstrandseptic.com/little-river/): local conditions for Little River, SC
+- [Socastee septic guide](https://grandstrandseptic.com/socastee/): local conditions for Socastee, SC
+- [Murrells Inlet septic guide](https://grandstrandseptic.com/murrells-inlet/): local conditions for Murrells Inlet, SC
+- [Cost & pumping-interval calculator](https://grandstrandseptic.com/cost-calculator/)
+- [How to choose a septic company](https://grandstrandseptic.com/how-to-choose-a-septic-company/): questions to ask, SCDES licensing, red flags
+- [About & sources](https://grandstrandseptic.com/about/)

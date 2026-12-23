@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { BRAND, services, towns, COST_TABLE, PUMP_TABLE, commonFaq, servicePages, townPages } from "./src/content.mjs";
 
-const SITE = (process.env.SITE_URL || "https://myrtle-beach-septic-leads.pages.dev").replace(/\/$/, "");
+const SITE = (process.env.SITE_URL || "https://grandstrandseptic.com").replace(/\/$/, "");
 const BASE = (process.env.BASE_PATH || "").replace(/\/$/, ""); // e.g. "/myrtle-beach-septic-leads" for GitHub Pages project sites
 const OUT = "dist";
 const u = (p) => BASE + p;
