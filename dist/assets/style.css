@@ -57,3 +57,5 @@ footer.site a{color:#fff}footer .cols{display:grid;grid-template-columns:repeat(
 footer ul{list-style:none;padding:0;margin:0}footer li{margin:4px 0}
 .cta-band{background:var(--navy);color:#fff;border-radius:16px;padding:24px;text-align:center}.cta-band h2{color:#fff}
 .town-list{columns:2;padding-left:18px}@media(max-width:600px){.town-list{columns:1}}
+.hero-cta{margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn.alt{background:transparent;color:#fff;border-color:#fff}

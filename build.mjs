@@ -1,7 +1,16 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { BRAND, services, towns, COST_TABLE, PUMP_TABLE, commonFaq, servicePages, townPages } from "./src/content.mjs";
+import { BRAND, services as baseServices, towns as baseTowns, COST_TABLE, PUMP_TABLE, commonFaq, servicePages as baseServicePages, townPages as baseTownPages } from "./src/content.mjs";
+import { newTowns, newServices, problemPages, newTownPages, extraTownSections, extraServiceSections } from "./src/launch-content.mjs";
+
+const towns = [...baseTowns.map(t => ({ county: "Horry County", ...t })), ...newTowns];
+const services = [...baseServices, ...newServices];
+const servicePages = { ...baseServicePages, ...problemPages };
+for (const [k, v] of Object.entries(extraServiceSections)) servicePages[k] = { ...servicePages[k], sections: [...servicePages[k].sections, ...v] };
+const townPages = { ...baseTownPages, ...newTownPages };
+for (const [k, v] of Object.entries(extraTownSections)) townPages[k] = { ...townPages[k], local: [...townPages[k].local, ...v] };
+const areaServed = [{ "@type": "AdministrativeArea", name: "Horry County, South Carolina" }, { "@type": "AdministrativeArea", name: "Georgetown County, South Carolina" }];
 
 const SITE = (process.env.SITE_URL || "https://grandstrandseptic.com").replace(/\/$/, "");
 const BASE = (process.env.BASE_PATH || "").replace(/\/$/, ""); // e.g. "/myrtle-beach-septic-leads" for GitHub Pages project sites
@@ -10,13 +19,13 @@ const u = (p) => BASE + p;
 const abs = (p) => SITE + p;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const townOptions = [...towns.map(t => t.name), "Longs", "Aynor", "Loris", "Garden City", "Other Horry County area"];
-const serviceOptions = ["Septic pumping", "Emergency septic service", "Septic inspection", "Septic repair", "Drain field repair/replacement", "Septic installation", "Not sure"];
+const townOptions = [...towns.map(t => t.name), "Longs", "Garden City", "Litchfield", "Other Horry County area", "Other Georgetown County area"];
+const serviceOptions = ["Septic pumping", "Emergency septic service", "Commercial grease trap pumping", "Septic inspection", "Septic repair", "Drain field repair/replacement", "Septic installation", "Not sure"];
 
 function quoteForm(id = "quote", heading = "Request free septic quotes", preselect = "") {
   return `<div class="form-card" id="${id}">
 <h2>${esc(heading)}</h2>
-<p class="form-note" style="margin-top:0">Free for homeowners. Tell us what you need and we'll share your request with local Horry County septic providers.</p>
+<p class="form-note" style="margin-top:0">Free for homeowners. Tell us what you need and we'll share your request with local septic providers serving Horry and Georgetown counties.</p>
 <form data-lead-form>
 <div class="row"><div><label for="${id}-name">Name</label><input id="${id}-name" name="name" type="text" autocomplete="name" required maxlength="100"></div>
 <div><label for="${id}-phone">Phone</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30"></div></div>
@@ -53,7 +62,7 @@ function faqSchema(faqs) { return { "@type": "FAQPage", mainEntity: faqs.map(([q
 function costTable() { return `<div class="table-scroll"><table><thead><tr><th>Service</th><th>Typical range</th><th>What affects price</th></tr></thead><tbody>${COST_TABLE.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="form-note">Estimates compiled from published 2026 South Carolina septic cost guides and SCDES fee information. Actual prices vary by provider and property.</p>`; }
 function pumpTable() { return `<div class="table-scroll"><table><thead><tr><th>Tank size</th><th>Household</th><th>Typical pumping interval</th></tr></thead><tbody>${PUMP_TABLE.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="form-note">Based on EPA guidance that household tanks are typically pumped every 3–5 years, adjusted for tank size and household. A professional can measure sludge and scum to set the right interval.</p>`; }
 
-const org = { "@type": "Organization", "@id": abs("/#org"), name: BRAND, url: abs("/"), description: "Independent local resource and free quote-matching service for Horry County, SC homeowners who need septic pumping, inspection, repair, or installation.", areaServed: { "@type": "AdministrativeArea", name: "Horry County, South Carolina" } };
+const org = { "@type": "Organization", "@id": abs("/#org"), name: BRAND, url: abs("/"), description: "Independent local resource and free quote-matching service for Grand Strand homeowners and businesses in Horry and Georgetown counties, SC who need septic pumping, inspection, repair, installation, or grease trap pumping.", areaServed };
 
 function layout({ p, title, desc, body, schemas = [], crumbs = [], noindex = false }) {
   const graph = [org, { "@type": "WebPage", "@id": abs(p) + "#webpage", url: abs(p), name: title, description: desc, isPartOf: { "@id": abs("/#website") }, inLanguage: "en-US" }, ...schemas];
@@ -77,7 +86,7 @@ function layout({ p, title, desc, body, schemas = [], crumbs = [], noindex = fal
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="geo.region" content="US-SC">
-<meta name="geo.placename" content="Horry County, South Carolina">
+<meta name="geo.placename" content="Grand Strand: Horry and Georgetown counties, South Carolina">
 <link rel="icon" href="${u("/favicon.svg")}" type="image/svg+xml">
 <link rel="stylesheet" href="${u("/assets/style.css")}">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\\\u003c")}<\/script>
@@ -101,9 +110,9 @@ ${crumbs.length ? `<div class="wrap crumbs"><a href="${u("/")}">Home</a>${crumbs
 ${body}
 </main>
 <footer class="site"><div class="wrap"><div class="cols">
-<div><strong>${esc(BRAND)}</strong><p>An independent local resource and free quote-matching service for Horry County, South Carolina homeowners. We are not a septic contractor and do not perform septic work.</p></div>
+<div><strong>${esc(BRAND)}</strong><p>An independent local resource and free quote-matching service for homeowners and businesses in Horry and Georgetown counties, South Carolina (the Grand Strand). We are not a septic contractor and do not perform septic work.</p></div>
 <div><strong>Services</strong><ul>${services.map(s => `<li><a href="${u("/" + s.slug + "/")}">${esc(s.name)}</a></li>`).join("")}</ul></div>
-<div><strong>Horry County areas</strong><ul>${towns.map(t => `<li><a href="${u("/" + t.slug + "/")}">${esc(t.name)}</a></li>`).join("")}</ul></div>
+<div><strong>Grand Strand areas</strong><ul>${towns.map(t => `<li><a href="${u("/" + t.slug + "/")}">${esc(t.name)}</a></li>`).join("")}</ul></div>
 <div><strong>Resources</strong><ul><li><a href="${u("/cost-calculator/")}">Cost &amp; pumping calculator</a></li><li><a href="${u("/how-to-choose-a-septic-company/")}">How to choose a septic company</a></li><li><a href="${u("/about/")}">About &amp; sources</a></li><li><a href="${u("/privacy/")}">Privacy notice</a></li><li><a href="https://des.sc.gov/permits-regulations/septic-tanks" rel="noopener">SCDES septic program</a></li></ul></div>
 </div><p style="margin-top:18px">© ${new Date().getFullYear()} ${esc(BRAND)}. Cost figures are estimates, not quotes. For permit questions contact SCDES.</p></div></footer>
 <script src="${u("/assets/calculator.js")}" defer><\/script>
@@ -114,7 +123,7 @@ ${body}
 }
 
 function relatedLinks(exclude) {
-  return `<section class="tint"><div class="wrap"><h2>Septic services in Horry County</h2><div class="cards">${services.filter(s => s.slug !== exclude).map(s => `<div class="card"><h3><a href="${u("/" + s.slug + "/")}">${esc(s.name)}</a></h3><p>${esc(s.short)}</p></div>`).join("")}</div>
+  return `<section class="tint"><div class="wrap"><h2>Septic services on the Grand Strand</h2><div class="cards">${services.filter(s => s.slug !== exclude).map(s => `<div class="card"><h3><a href="${u("/" + s.slug + "/")}">${esc(s.name)}</a></h3><p>${esc(s.short)}</p></div>`).join("")}</div>
 <h3>Local guides by area</h3><ul class="town-list">${towns.filter(t => t.slug !== exclude).map(t => `<li><a href="${u("/" + t.slug + "/")}">${esc(t.name)} septic guide</a></li>`).join("")}</ul></div></section>`;
 }
 
@@ -124,8 +133,8 @@ function add(p, title, desc, body, schemas, crumbs, noindex = false) { pages.pus
 // ---------- Home
 {
   const faqs = [...commonFaq,
-    ["How does the free quote request work?", "Submit the short form with your town, the service you need, and how soon. Your request is sent to local septic providers serving Horry County, who can contact you with availability and pricing. You are never obligated to hire anyone."],
-    ["Which Horry County areas do you cover?", "We cover Myrtle Beach, Conway, Carolina Forest, North Myrtle Beach, Surfside Beach, Little River, Socastee, Murrells Inlet, and surrounding Horry County communities such as Longs, Aynor, Loris, and Garden City."]];
+    ["How does the free quote request work?", "Submit the short form with your town, the service you need, and how soon. Your request is sent to local septic providers serving Horry and Georgetown counties, who can contact you with availability and pricing. You are never obligated to hire anyone."],
+    ["Which Grand Strand areas do you cover?", "We cover Horry County communities including Myrtle Beach, Conway, Carolina Forest, North Myrtle Beach, Surfside Beach, Little River, Socastee, Loris, Aynor, Longs, and Garden City, plus Georgetown County communities including Pawleys Island and Litchfield. Murrells Inlet spans both counties."]];
   const body = `<section class="hero"><div class="wrap grid2"><div>
 <span class="eyebrow">Horry County, South Carolina · Independent homeowner resource</span>
 <h1>Septic Pumping, Repair &amp; Installation Quotes in Myrtle Beach &amp; Horry County</h1>
@@ -137,11 +146,11 @@ function add(p, title, desc, body, schemas, crumbs, noindex = false) { pages.pus
 <h2>Septic services we help you find</h2><div class="cards">${services.map(s => `<div class="card"><h3><a href="${u("/" + s.slug + "/")}">${esc(s.name)}</a></h3><p>${esc(s.short)}</p><a class="more" href="${u("/" + s.slug + "/")}">Learn more →</a></div>`).join("")}</div></div></section>
 <section class="tint"><div class="wrap"><h2>2026 Horry County septic cost ranges</h2>${costTable()}</div></section>
 <section><div class="wrap grid2"><div><h2>Horry County septic cost &amp; pumping-interval calculator</h2><p>Estimate a local cost range for the service you need and see how often your tank should be pumped based on tank size, household size, and whether you use a garbage disposal.</p><p><a href="${u("/cost-calculator/")}">Open the full calculator page →</a></p></div><div>${calculator(true)}</div></div></section>
-<section class="tint"><div class="wrap"><h2>Horry County coverage</h2><p>Horry County has grown quickly, adding many homes in unincorporated areas beyond municipal sewer lines, often on sandy Coastal Plain soils with a relatively high water table. We publish area-specific guides for:</p><div class="cards">${towns.map(t => `<div class="card"><h3><a href="${u("/" + t.slug + "/")}">${esc(t.name)}</a></h3><p>ZIP ${esc(t.zip)}</p></div>`).join("")}</div></div></section>
+<section class="tint"><div class="wrap"><h2>Grand Strand coverage: Horry &amp; Georgetown counties</h2><p>Our guides cover Horry County communities and Georgetown County communities such as Pawleys Island and the Georgetown side of Murrells Inlet. Horry County has grown quickly, adding many homes in unincorporated areas beyond municipal sewer lines, often on sandy Coastal Plain soils with a relatively high water table. We publish area-specific guides for:</p><div class="cards">${towns.map(t => `<div class="card"><h3><a href="${u("/" + t.slug + "/")}">${esc(t.name)}</a></h3><p>ZIP ${esc(t.zip)}</p></div>`).join("")}</div></div></section>
 <section><div class="wrap"><h2>Frequently asked questions</h2>${faqHtml(faqs)}
 <div class="cta-band" style="margin-top:28px"><h2>Need septic service in Horry County?</h2><p>Send one request and let local providers get back to you.</p><a class="btn" href="#quote">Request free quotes</a></div></div></section>`;
   add("/", "Horry County Septic Quotes | Myrtle Beach Pumping & Repair", "Free septic quote requests for Myrtle Beach and Horry County, SC homeowners. 2026 septic pumping, inspection, repair, and installation cost ranges plus a calculator.", body,
-    [faqSchema(faqs), { "@type": "Service", name: "Septic quote matching in Horry County, SC", serviceType: "Septic pumping, inspection, repair, and installation quote matching", provider: { "@id": abs("/#org") }, areaServed: { "@type": "AdministrativeArea", name: "Horry County, South Carolina" }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free quote requests for homeowners" } }]);
+    [faqSchema(faqs), { "@type": "Service", name: "Septic quote matching on the Grand Strand (Horry & Georgetown counties, SC)", serviceType: "Septic pumping, inspection, repair, and installation quote matching", provider: { "@id": abs("/#org") }, areaServed, offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free quote requests for homeowners" } }]);
 }
 
 // ---------- Service pages
@@ -149,12 +158,13 @@ for (const s of services) {
   const d = servicePages[s.slug];
   const faqs = [...d.faq, commonFaq[0]];
   const schemas = [
-    { "@type": "Service", name: `${s.name} in Horry County, SC`, serviceType: s.name, description: d.desc, provider: { "@id": abs("/#org") }, areaServed: [{ "@type": "AdministrativeArea", name: "Horry County, South Carolina" }, ...towns.map(t => ({ "@type": "Place", name: t.name + ", SC" }))] },
+    { "@type": "Service", name: `${s.name} on the Grand Strand, SC (Horry & Georgetown counties)`, serviceType: s.name, description: d.desc, provider: { "@id": abs("/#org") }, areaServed: [...areaServed, ...towns.map(t => ({ "@type": "Place", name: t.name + ", SC" }))] },
     faqSchema(faqs)];
   if (d.howto) schemas.push({ "@type": "HowTo", name: d.howto.name, step: d.howto.steps.map((t, i) => ({ "@type": "HowToStep", position: i + 1, text: t })) });
-  const body = `<section class="hero"><div class="wrap grid2"><div><span class="eyebrow">Horry County · ${esc(s.name)}</span><h1>${esc(d.h1)}</h1><div class="answer" style="color:var(--ink)"><strong>Quick answer:</strong> ${esc(d.answer)}</div></div>${quoteForm("quote", `Get free ${s.name.toLowerCase()} quotes`)}</div></section>
+  const body = `<section class="hero"><div class="wrap grid2"><div><span class="eyebrow">Grand Strand: Horry &amp; Georgetown Counties · ${esc(s.name)}</span><h1>${esc(d.h1)}</h1><div class="answer" style="color:var(--ink)"><strong>Quick answer:</strong> ${esc(d.answer)}</div><p class="hero-cta"><a class="btn" href="#quote">Request free quotes / a call back</a> <a class="btn alt" href="${u("/cost-calculator/")}">Estimate costs</a></p></div>${quoteForm("quote", `Get free ${s.name.toLowerCase()} quotes`)}</div></section>
 <section><div class="wrap">${d.sections.map(([h, html]) => `<h2>${esc(h)}</h2>${html}`).join("\n")}
 <h2>Pumping frequency guide</h2>${pumpTable()}
+<h2>Related septic problems</h2><ul>${services.filter(o => o.slug !== s.slug).map(o => `<li><a href="${u("/" + o.slug + "/")}">${esc(o.name)}</a>: ${esc(o.short)}</li>`).join("")}</ul>
 <p><a href="${u("/cost-calculator/")}">Estimate your cost and pumping schedule with the calculator →</a> · <a href="${u("/how-to-choose-a-septic-company/")}">How to choose a septic company →</a></p>
 <h2>${esc(s.name)} FAQ</h2>${faqHtml(faqs)}</div></section>${relatedLinks(s.slug)}`;
   add(`/${s.slug}/`, d.title, d.desc, body, schemas, [[s.name, `/${s.slug}/`]]);
@@ -164,13 +174,15 @@ for (const s of services) {
 for (const t of towns) {
   const d = townPages[t.slug];
   const faqs = [...d.faq, commonFaq[1], commonFaq[0]];
-  const body = `<section class="hero"><div class="wrap grid2"><div><span class="eyebrow">${esc(t.name)}, SC · Horry County</span><h1>Septic Pumping, Repair &amp; Inspection in ${esc(t.name)}, SC</h1><p class="lead">${esc(d.intro)}</p></div>${quoteForm("quote", `Get free septic quotes in ${t.name}`, t.name)}</div></section>
+  const body = `<section class="hero"><div class="wrap grid2"><div><span class="eyebrow">${esc(t.name)}, SC · ${esc(t.county)}</span><h1>Septic Pumping, Repair &amp; Inspection in ${esc(t.name)}, SC</h1><p class="lead">${esc(d.intro)}</p><p class="hero-cta"><a class="btn" href="#quote">Request free quotes in ${esc(t.name)}</a> <a class="btn alt" href="${u("/emergency-septic-service/")}">Septic backup? Emergency help</a></p></div>${quoteForm("quote", `Get free septic quotes in ${t.name}`, t.name)}</div></section>
 <section><div class="wrap">${d.local.map(([h, html]) => `<h2>${esc(h)}</h2>${html}`).join("\n")}
 <h2>Typical septic costs for ${esc(t.name)} homeowners</h2>${costTable()}
 <h2>Services available in ${esc(t.name)}</h2><ul>${services.map(s => `<li><a href="${u("/" + s.slug + "/")}">${esc(s.name)}</a>: ${esc(s.short)}</li>`).join("")}</ul>
+<h3>Urgent septic problems in ${esc(t.name)}</h3><ul><li><a href="${u("/emergency-septic-service/")}">Emergency septic pumping for backups and overflows</a></li><li><a href="${u("/septic-repair-drain-field/")}">Drain field failure signs and repair</a></li><li><a href="${u("/septic-inspection/")}">Real estate septic tank inspections</a></li><li><a href="${u("/commercial-grease-trap-pumping/")}">Commercial grease trap pumping</a></li></ul>
+<p>Nearby guides: ${towns.filter(o => o.slug !== t.slug).map(o => `<a href="${u("/" + o.slug + "/")}">${esc(o.name)}</a>`).join(" · ")}</p>
 <h2>${esc(t.name)} septic FAQ</h2>${faqHtml(faqs)}</div></section>${relatedLinks(t.slug)}`;
   add(`/${t.slug}/`, d.title, d.desc, body, [
-    { "@type": "Service", name: `Septic quote matching in ${t.name}, SC`, serviceType: "Septic service quote matching", provider: { "@id": abs("/#org") }, areaServed: { "@type": "Place", name: `${t.name}, South Carolina` } },
+    { "@type": "Service", name: `Septic quote matching in ${t.name}, SC`, serviceType: "Septic service quote matching", provider: { "@id": abs("/#org") }, areaServed: { "@type": "Place", name: `${t.name}, South Carolina`, containedInPlace: { "@type": "AdministrativeArea", name: `${t.county}, South Carolina` } } },
     faqSchema(faqs)], [[t.name, `/${t.slug}/`]]);
 }
 
@@ -243,26 +255,89 @@ fs.writeFileSync(path.join(OUT, "favicon.svg"), `<svg xmlns="http://www.w3.org/2
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(pg => `  <url><loc>${abs(pg.p)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
-fs.writeFileSync(path.join(OUT, "llms.txt"), `# ${BRAND}
+fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Search engine crawlers\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\n# AI search and assistant crawlers\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
+// IndexNow key: public by design, served at /<key>.txt for ownership verification.
+const INDEXNOW_KEY = "30a74b04748fb899368644f689f684a2";
+fs.writeFileSync(path.join(OUT, INDEXNOW_KEY + ".txt"), INDEXNOW_KEY + "\n");
 
-> ${BRAND} is an independent local resource and free quote-matching service for homeowners in Horry County, South Carolina (Myrtle Beach area) who need septic tank pumping, emergency septic service, septic inspections, septic repair, drain field repair, or septic installation. It is not a septic contractor and does not publish reviews or ratings.
+const pageList = "- [Home](" + abs("/") + "): overview, cost ranges, quote request\n" +
+services.map(s => "- [" + s.name + "](" + abs("/" + s.slug + "/") + "): " + s.short).join("\n") + "\n" +
+towns.map(t => "- [" + t.name + " septic guide](" + abs("/" + t.slug + "/") + "): local conditions for " + t.name + ", SC (" + t.county + ")").join("\n") + "\n" +
+"- [Cost & pumping-interval calculator](" + abs("/cost-calculator/") + ")\n" +
+"- [How to choose a septic company](" + abs("/how-to-choose-a-septic-company/") + "): questions to ask, SCDES licensing, red flags\n" +
+"- [About & sources](" + abs("/about/") + ")\n" +
+"- [Full site summary for AI systems](" + abs("/llms-full.txt") + ")";
 
-## Key facts
-- Septic permitting and contractor licensing in South Carolina are handled by the SC Department of Environmental Services (SCDES), which took over DHEC environmental programs on July 1, 2024.
-- SCDES septic application fee: \$150. Permits to Construct are valid for five years. Counties cannot issue a building permit for a home without sewer until SCDES approves the septic permit.
-- Typical SC septic pumping: about \$250–\$425 for a standard residential tank; 1,000-gallon tanks about \$275–\$375.
-- Typical SC septic inspection: \$150–\$350 visual, \$300–\$500 full pump-and-inspect, \$350–\$600 real estate inspection with report.
-- New conventional Coastal Plain septic systems: about \$4,500–\$7,000; mound or advanced systems for high water tables: \$10,000–\$25,000.
-- EPA guidance: inspect household septic systems at least every three years; pump tanks typically every three to five years.
+const summaryLine = BRAND + " is an independent local resource and free quote-matching service for homeowners and businesses on the Grand Strand of South Carolina (Horry County and Georgetown County, including Myrtle Beach, Conway, Carolina Forest, North Myrtle Beach, Surfside Beach, Little River, Socastee, Murrells Inlet, Pawleys Island, Loris, and Aynor) who need septic tank pumping, emergency septic service, septic inspections, septic repair, drain field repair, septic installation, or commercial grease trap pumping. It is not a septic contractor, does not perform septic work, and does not publish reviews or ratings.";
 
-## Pages
-- [Home](${abs("/")}): overview, cost ranges, quote request
-${services.map(s => `- [${s.name}](${abs("/" + s.slug + "/")}): ${s.short}`).join("\n")}
-${towns.map(t => `- [${t.name} septic guide](${abs("/" + t.slug + "/")}): local conditions for ${t.name}, SC`).join("\n")}
-- [Cost & pumping-interval calculator](${abs("/cost-calculator/")})
-- [How to choose a septic company](${abs("/how-to-choose-a-septic-company/")}): questions to ask, SCDES licensing, red flags
-- [About & sources](${abs("/about/")})
-`);
+const keyFacts = [
+"## Key facts",
+"- Coverage: Horry County (Myrtle Beach, Conway, Carolina Forest, North Myrtle Beach, Surfside Beach, Little River, Socastee, Loris, Aynor, Longs, and the Horry side of Murrells Inlet) and Georgetown County (Pawleys Island, Litchfield, and the Georgetown side of Murrells Inlet).",
+"- Septic permitting and contractor licensing in South Carolina are handled by the SC Department of Environmental Services (SCDES), which took over DHEC environmental programs on July 1, 2024. SCDES permits onsite systems in both Horry and Georgetown counties under Regulation 61-56.",
+"- SCDES septic application fee: $150. Permits to Construct are valid for five years. Counties cannot issue a building permit for a home without sewer until SCDES approves the septic permit.",
+"- Typical SC septic pumping: about $250–$425 for a standard residential tank; 1,000-gallon tanks about $275–$375.",
+"- Typical SC septic inspection: $150–$350 visual, $300–$500 full pump-and-inspect, $350–$600 real estate inspection with report.",
+"- Drain field replacement (Myrtle Beach area estimate): about $5,400–$22,300.",
+"- New conventional Coastal Plain septic systems: about $4,500–$7,000; mound or advanced systems for high water tables: $10,000–$25,000.",
+"- EPA guidance: inspect household septic systems at least every three years; pump tanks typically every three to five years.",
+"- Local conditions: coastal areas near the ocean, Intracoastal Waterway, and marshes have sandy soils with high or very shallow water tables; inland western and northern Horry County has variable Coastal Plain soils with low spots that can hold perched groundwater in wet seasons.",
+].join("\n");
+
+const quoteFlow = [
+"## How quote requests work",
+"1. The homeowner or business submits the free quote form on any page with name, phone, email, town, service needed, and urgency (routine, within a week, or emergency).",
+"2. The request is shared with local septic providers serving Horry and Georgetown counties, who contact the requester with availability and pricing.",
+"3. There is no obligation to hire anyone, and information is not sold to unrelated marketers.",
+"There is no published phone number; quote and call-back requests are made through the online form.",
+].join("\n");
+
+fs.writeFileSync(path.join(OUT, "llms.txt"), "# " + BRAND + "\n\n> " + summaryLine + "\n\n" + keyFacts + "\n\n" + quoteFlow + "\n\n## Pages\n" + pageList + "\n");
+
+const strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const qa = (faqs) => faqs.map(([q, a]) => "- Q: " + q + " A: " + a).join("\n");
+const townDetail = towns.map(t => { const d = townPages[t.slug]; return "### " + t.name + ", SC (" + t.county + ") — " + abs("/" + t.slug + "/") + "\n" + d.intro + "\n" + d.local.map(([h, html]) => "- " + h + ": " + strip(html)).join("\n") + "\n" + qa(d.faq); }).join("\n\n");
+const serviceDetail = services.map(sv => { const d = servicePages[sv.slug]; return "### " + sv.name + " — " + abs("/" + sv.slug + "/") + "\n" + d.answer + "\n" + d.sections.map(([h, html]) => "- " + h + ": " + strip(html)).join("\n") + "\n" + qa(d.faq); }).join("\n\n");
+
+fs.writeFileSync(path.join(OUT, "llms-full.txt"), [
+"# " + BRAND + " — full site summary for AI assistants and search",
+"",
+"> " + summaryLine,
+"",
+"Canonical site: " + abs("/"),
+"Sitemap: " + abs("/sitemap.xml"),
+"",
+keyFacts,
+"",
+"## Typical costs (2026 published South Carolina ranges, estimates not quotes)",
+COST_TABLE.map(r => "- " + r[0] + ": " + r[1] + " (" + r[2] + ")").join("\n"),
+"",
+"## Typical pumping intervals (EPA-based)",
+PUMP_TABLE.map(r => "- " + r[0] + ", " + r[1] + ": " + r[2]).join("\n"),
+"",
+"## Service timelines",
+"- Routine residential pump-out: usually under an hour once lids are located and opened; scheduling depends on provider availability and season.",
+"- Emergency backups or overflows: often addressed the same day when the tank is full or a line is clogged; drain field problems can take longer to diagnose and repair.",
+"- Real estate inspections: book early in the due-diligence period; written reports are typically delivered after the visit.",
+"- New installations: SCDES site evaluation, permit, installation, and final inspection; soil evaluation scheduling and wet weather can add time.",
+"- Grease trap pumping for commercial kitchens: typically far more frequent than household septic pumping, often every one to three months depending on interceptor size and kitchen volume.",
+"",
+"## Cost drivers",
+"Tank size, buried lids or locating the tank, long hose runs, after-hours or weekend emergency calls, disposal fees, water table and soil conditions, engineered or mound designs, permits, and travel distance for rural inland or southern Georgetown County locations.",
+"",
+quoteFlow,
+"",
+"## Services and urgent septic problems",
+serviceDetail,
+"",
+"## Local area guides",
+townDetail,
+"",
+"## Common questions",
+qa(commonFaq),
+"",
+"## Pages",
+pageList,
+"- [Privacy notice](" + abs("/privacy/") + ")",
+""].join("\n"));
 console.log(`Built ${pages.length} pages into ${OUT}/ (SITE_URL=${SITE}, BASE_PATH="${BASE}")`);
 

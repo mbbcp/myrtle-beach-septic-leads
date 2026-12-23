@@ -15,7 +15,7 @@ export const towns = [
   { slug: "surfside-beach", name: "Surfside Beach", zip: "29575" },
   { slug: "little-river", name: "Little River", zip: "29566" },
   { slug: "socastee", name: "Socastee", zip: "29588" },
-  { slug: "murrells-inlet", name: "Murrells Inlet", zip: "29576" },
+  { slug: "murrells-inlet", name: "Murrells Inlet", zip: "29576", county: "Horry & Georgetown Counties" },
 ];
 
 export const COST_TABLE = [
@@ -43,7 +43,7 @@ export const PUMP_TABLE = [
 ];
 
 export const commonFaq = [
-  ["Is Grand Strand Septic Quotes a septic company?", "No. Grand Strand Septic Quotes is an independent local resource and free quote-matching service for Horry County homeowners. We publish cost and maintenance guides and pass quote requests to local septic providers. We are not a contractor, and we do not perform septic work."],
+  ["Is Grand Strand Septic Quotes a septic company?", "No. Grand Strand Septic Quotes is an independent local resource and free quote-matching service for Grand Strand homeowners in Horry and Georgetown counties. We publish cost and maintenance guides and pass quote requests to local septic providers. We are not a contractor, and we do not perform septic work."],
   ["How much does it cost to pump a septic tank in Horry County?", "Published 2026 South Carolina price guides put a standard residential pump-out at roughly $250 to $425, with a typical 1,000-gallon tank around $275 to $375. Buried lids or long hose runs can add about $40 to $100."],
   ["How often should a septic tank be pumped?", "The U.S. EPA says household septic tanks are typically pumped every three to five years and should be inspected at least every three years. Larger households, smaller tanks, and garbage disposals shorten that interval."],
   ["Which agency handles septic permits in Horry County?", "The South Carolina Department of Environmental Services (SCDES), which took over the former DHEC environmental programs on July 1, 2024, issues onsite wastewater permits and licenses septic installers and pumpers."],

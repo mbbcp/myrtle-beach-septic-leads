@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "python3 -m http.server 8080 --directory dist",
-    "dev:cloudflare": "npm run build && npx wrangler pages dev dist"
+    "dev:cloudflare": "npm run build && npx wrangler pages dev dist",
+    "indexnow": "node scripts/ping-indexnow.mjs"
   }
 }

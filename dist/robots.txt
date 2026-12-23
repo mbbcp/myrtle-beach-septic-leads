@@ -2,6 +2,14 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# Search engine crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI search and assistant crawlers
 User-agent: GPTBot
 Allow: /
 
